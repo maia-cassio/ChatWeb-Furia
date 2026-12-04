@@ -63,7 +63,7 @@
       <span class="resultado">${esc(t.resultado)}</span>
     </li>`).join("");
 
-  /* ───── momentos 2023–2026: selos colecionáveis ─────
+  /* ───── momentos 2025–2026: selos colecionáveis ─────
      Cada momento aceita "foto" (imagem oficial da FURIA). Sem foto, o selo traz a arte tipográfica. */
   const momentos = D.momentos || [];
   const anos = [...new Set(momentos.map((m) => m.ano))];
@@ -119,11 +119,11 @@
     janela.addEventListener("click", (e) => { if (e.target === janela) fechar(); });
   }
 
-  /* ───── elenco: cartas que viram ao passar o mouse e mostram a evolução 2024–2026 ───── */
+  /* ───── elenco: cartas que viram ao passar o mouse e mostram a evolução 2025–2026 ───── */
   const BANDEIRA = { BR: "bandeira-br", LV: "bandeira-lv", KZ: "bandeira-kz" };
   const tecnico = D.staff[0];
   const cartas = D.elenco.map((j) => ({ ...j, tipo: j.funcao.startsWith("Capitão") ? "capitao" : "" }))
-    .concat([{ ...tecnico, tipo: "tecnico", destaque: "Técnico desde julho de 2024." }]);
+    .concat([{ ...tecnico, tipo: "tecnico", destaque: "Técnico da FURIA nos títulos de 2025 e 2026." }]);
   const grafico = (evo) => {
     if (!evo || !evo.length) return "";
     const max = Math.max(4, ...evo.map((e) => e.titulos || 0));
@@ -227,8 +227,8 @@
     if (tem(t, "major", "singapura", "singapore", "agora", "proximo", "quando", "joga", "hoje", "playoff")) {
       return `${major.torneio}: ${major.detalhe}`;
     }
-    if (tem(t, "2023", "2024", "2025", "momento", "historia da furia", "trajetoria", "fissure", "chengdu", "virada", "ultimos anos")) {
-      return "Momentos marcantes de 2023 a 2026:\n" + momentos.map((m) => `• ${m.quando}: ${m.titulo}${m.placar ? ` (${m.placar})` : ""}`).join("\n");
+    if (tem(t, "2025", "momento", "historia da furia", "trajetoria", "fissure", "chengdu", "virada", "ultimos anos")) {
+      return "Momentos marcantes de 2025 e 2026:\n" + momentos.map((m) => `• ${m.quando}: ${m.titulo}${m.placar ? ` (${m.placar})` : ""}`).join("\n");
     }
     if (tem(t, "titulo", "taca", "trofeu", "campea", "conquista", "ganhou", "venceu")) {
       return `Títulos de 2026 (${titulos.length}):\n` + titulos.map((x) => `• ${x.torneio} (${dataBR(x.data)}): ${x.detalhe}`).join("\n");
@@ -240,7 +240,7 @@
       return "Temporada 2026:\n" + D.temporada.map((x) => `• ${x.torneio}: ${x.resultado}`).join("\n");
     }
     if (tem(t, "oi", "ola", "eae", "salve", "bom dia", "boa tarde", "boa noite")) return saudacao();
-    return "Ainda não sei responder isso. Pergunte sobre o elenco, um jogador, os títulos de 2026, os momentos desde 2023, o ranking ou o Major de Singapura.";
+    return "Ainda não sei responder isso. Pergunte sobre o elenco, um jogador, os títulos de 2026, os momentos de 2025 e 2026, o ranking ou o Major de Singapura.";
   }
   const fallen = () => `${D.elenco[0].destaque} ${D.elenco[0].historia}`;
   const saudacao = () => "Fala, torcedor! Sou o chat da Pantera. Posso contar sobre o elenco, cada jogador, os títulos de 2026, o ranking e o Major de Singapura.";
