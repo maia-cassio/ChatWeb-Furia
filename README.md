@@ -1,6 +1,6 @@
 # FURIA Fan Hub
 
-O hub do torcedor da FURIA no CS2: elenco atual, a temporada 2026, os momentos marcantes de 2023 a 2026 e um chat que responde sobre o time.
+O hub do torcedor da FURIA no CS2: elenco atual, a temporada 2026, os momentos marcantes de 2025 e 2026 e um chat que responde sobre o time.
 
 **Site:** https://maia-cassio.github.io/ChatWeb-Furia/
 
@@ -12,8 +12,8 @@ O hub do torcedor da FURIA no CS2: elenco atual, a temporada 2026, os momentos m
 - **Placar:** #1 no ranking da HLTV, 3 títulos em 28 dias e #3 no ranking da Valve (VRS).
 - **Temporada 2026:** cada torneio em ordem, com cor por resultado (ouro para título, prata para vice, vermelho para em andamento).
 - **Letreiro:** os resultados da temporada correndo como o ticker de uma transmissão.
-- **Quatro anos de Pantera:** galeria de selos colecionáveis, com carimbo de cidade e data, de 2023 a 2026. Tem filtro por ano, e cada selo abre a história completa com o link da notícia.
-- **Elenco:** cartas com a foto oficial de cada jogador, com inclinação 3D. Ao passar o mouse (ou tocar), a carta vira e mostra um gráfico dos títulos com a FURIA por ano (2024 a 2026) e os marcos de cada temporada. São os cinco titulares (FalleN, KSCERATO, yuurih, YEKINDAR e molodoy) e o técnico sidde, com a bandeira de cada país.
+- **A virada da Pantera:** galeria de selos colecionáveis, com carimbo de cidade e data, de 2025 e 2026. Tem filtro por ano, e cada selo abre a história completa com o link da notícia.
+- **Elenco:** cartas com a foto oficial de cada jogador, com inclinação 3D. Ao passar o mouse (ou tocar), a carta vira e mostra um gráfico dos títulos com a FURIA por ano (2025 e 2026) e os marcos de cada temporada. São os cinco titulares (FalleN, KSCERATO, yuurih, YEKINDAR e molodoy) e o técnico sidde, com a bandeira de cada país.
 - **Galeria:** fotos de taças, palcos e bastidores em mosaico, com lupa para ampliar e navegar pelas setas do teclado.
 - **Trilha de lobby:** música ambiente original, gerada no navegador com Web Audio, em volume baixo. Começa no primeiro clique e pode ser desligada no botão "Som" do topo, que lembra a escolha.
 - **Chat da Pantera:** responde sobre jogadores, títulos, MVPs, ranking, o Major e a história recente. Funciona sem servidor, com os mesmos dados da página. Se `window.FANPULSE_API` apontar para o backend FastAPI ([fanpulse-ai](https://github.com/maia-cassio/fanpulse-ai)), o chat passa a usar o agente com LLM e volta para o modo local se o backend falhar.
