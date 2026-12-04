@@ -1,4 +1,7 @@
 💥 FURIA CS:GO Interactive Fan Hub
+
+🌐 **Acesse o site:** https://maia-cassio.github.io/ChatWeb-Furia/
+
 Este projeto é um hub interativo feito para fãs da FURIA CS:GO. Com uma interface moderna e responsiva, o site oferece uma experiência completa para quem acompanha o time, reunindo informações, entretenimento e interatividade em um só lugar.
 
 🔧 Tecnologias Utilizadas
