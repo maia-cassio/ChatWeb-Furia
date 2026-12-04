@@ -406,5 +406,6 @@
       "legenda": "Concentração no BLAST Open",
       "formato": "largo"
     }
-  ]
+  ],
+  "trilha": "assets/audio/bgm.ogg"
 }
