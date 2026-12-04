@@ -35,11 +35,6 @@
       "foto": "assets/fotos/1796404908098_fgytif-c6e6ef71577efaea5c56ed9f97770bc0.png",
       "evolucao": [
         {
-          "ano": 2024,
-          "titulos": 0,
-          "marco": "Ano sem títulos na FURIA"
-        },
-        {
           "ano": 2025,
           "titulos": 4,
           "marco": "Quatro títulos como capitão do novo elenco"
@@ -62,11 +57,6 @@
       "historia": "Rating 1.68 na final da BLAST Rivals contra a Spirit.",
       "foto": "assets/fotos/1796404908097_kscerato.webp",
       "evolucao": [
-        {
-          "ano": 2024,
-          "titulos": 0,
-          "marco": "Ano sem títulos na FURIA"
-        },
         {
           "ano": 2025,
           "titulos": 4,
@@ -91,11 +81,6 @@
       "foto": "assets/fotos/1796404908097_yuurih.webp",
       "evolucao": [
         {
-          "ano": 2024,
-          "titulos": 0,
-          "marco": "Ano sem títulos na FURIA"
-        },
-        {
           "ano": 2025,
           "titulos": 4,
           "marco": "Titular nos quatro títulos"
@@ -118,11 +103,6 @@
       "historia": "Peça da guinada internacional da FURIA, iniciada em 2025.",
       "foto": "assets/fotos/1796404908097_dpyhvh-fcbbff543a63cef7f7cd66f6b44eec25.png",
       "evolucao": [
-        {
-          "ano": 2024,
-          "titulos": null,
-          "marco": "Ainda não jogava na FURIA"
-        },
         {
           "ano": 2025,
           "titulos": 4,
@@ -147,11 +127,6 @@
       "foto": "assets/fotos/1796404908097_molodoy.webp",
       "evolucao": [
         {
-          "ano": 2024,
-          "titulos": null,
-          "marco": "Ainda não jogava na FURIA"
-        },
-        {
           "ano": 2025,
           "titulos": 4,
           "marco": "Chega da AMKAL e vira o AWPer titular"
@@ -174,11 +149,6 @@
       "pais": "Brasil",
       "bandeira": "BR",
       "evolucao": [
-        {
-          "ano": 2024,
-          "titulos": 0,
-          "marco": "Assume como técnico em julho"
-        },
         {
           "ano": 2025,
           "titulos": 4,
@@ -288,35 +258,9 @@
     {
       "titulo": "Skin.Club: KSCERATO MVP do BLAST Rivals 2026 Season 2 (rating 1.55)",
       "url": "https://community.skin.club/en/news/kscerato-named-mvp-of-blast-rivals-2026-season-2"
-    },
-    {
-      "titulo": "EGW: FURIA sem títulos em 2024 e virada em 2025",
-      "url": "https://egw.news/counterstrike/news/31632/kscerato-ranked-9th-in-hltvs-top-20-players-of-202-2MqGFz3jX"
     }
   ],
   "momentos": [
-    {
-      "quando": "jul 2023",
-      "ano": 2023,
-      "titulo": "FalleN veste a camisa da Pantera",
-      "texto": "A FURIA contrata FalleN e chelo, que vinham da Imperial. Pela primeira vez, o jogador mais vitorioso do CS brasileiro e o melhor time do país jogam juntos.",
-      "placar": "",
-      "foto": "",
-      "fonte": "https://www.strafe.com/news/read/fallen-and-chelo-join-furia-to-form-a-brazilian-supersquad/",
-      "local": "Brasil",
-      "tipo": "marco"
-    },
-    {
-      "quando": "out 2024",
-      "ano": 2024,
-      "titulo": "Semifinal da IEM Rio, em casa",
-      "texto": "Num ano difícil, o melhor resultado veio diante da torcida brasileira: semifinal da IEM Rio 2024, entre os quatro melhores.",
-      "placar": "Top 4",
-      "foto": "",
-      "fonte": "https://pley.gg/news/fallen-uncertain-about-furia-future-cant-stay-100-focused-competing-anymore",
-      "local": "Rio de Janeiro",
-      "tipo": "top"
-    },
     {
       "quando": "abr 2025",
       "ano": 2025,
