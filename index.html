@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FURIA Fan Hub · CS2</title>
-  <meta name="description" content="Tudo sobre a FURIA no CS2: elenco, temporada 2026, ranking e um chat que responde sobre o time.">
+  <title>FURIA Fan Hub | CS2</title>
+  <meta name="description" content="Tudo sobre a FURIA no CS2: elenco, temporada 2026, quatro anos de momentos e um chat que responde sobre o time.">
   <meta property="og:title" content="FURIA Fan Hub">
-  <meta property="og:description" content="Número 1 do mundo no ranking da HLTV. Elenco, temporada 2026 e o chat da Pantera.">
+  <meta property="og:description" content="Número 1 do mundo no ranking da HLTV. Elenco, temporada 2026, momentos de 2023 a 2026 e o chat da Pantera.">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5/900.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
 
   <header class="topo">
     <a class="marca" href="#" aria-label="FURIA Fan Hub, início">FURIA<span>fan hub</span></a>
@@ -28,59 +31,65 @@
 
   <main id="conteudo">
     <section class="hero" aria-labelledby="hero-titulo">
-      <svg class="garra" viewBox="0 0 1000 300" role="img" aria-label="FURIA">
-        <text x="0" y="262" textLength="1000" lengthAdjust="spacingAndGlyphs">FURIA</text>
-        <g class="rasgos">
-          <rect x="415" y="-60" width="18" height="420"/>
-          <rect x="480" y="-60" width="18" height="420"/>
-          <rect x="545" y="-60" width="18" height="420"/>
-        </g>
-      </svg>
-      <h1 id="hero-titulo">Número 1 do mundo. E o FalleN fica para 2027.</h1>
-      <div class="hero-texto">
-        <p>Três títulos em 28 dias levaram a FURIA ao topo do ranking da HLTV. Agora a Pantera disputa o Major de Singapura.</p>
-        <div class="acoes">
-          <a class="botao botao-cheio" href="#chat">Perguntar ao chat</a>
-          <a class="botao" href="#temporada">Ver a temporada</a>
+      <canvas class="fumaca" id="fumaca" aria-hidden="true"></canvas>
+      <div class="hero-miolo">
+        <svg class="garra" id="garra" viewBox="0 0 1000 300" role="img" aria-label="FURIA">
+          <text x="0" y="262" textLength="1000" lengthAdjust="spacingAndGlyphs">FURIA</text>
+          <g class="rasgos">
+            <rect x="415" y="-60" width="18" height="420"/>
+            <rect x="480" y="-60" width="18" height="420"/>
+            <rect x="545" y="-60" width="18" height="420"/>
+          </g>
+        </svg>
+        <p class="rabisco" aria-hidden="true">#1 do mundo!</p>
+        <h1 id="hero-titulo" class="frase"><span>Número 1 do mundo.</span> <span>E o FalleN fica</span> <span>para 2027.</span></h1>
+        <div class="hero-texto">
+          <p>Três títulos em 28 dias levaram a FURIA ao topo do ranking da HLTV. Agora a Pantera disputa o Major de Singapura.</p>
+          <div class="acoes">
+            <a class="botao botao-cheio" href="#chat">Perguntar ao chat</a>
+            <a class="botao" href="#momentos">Ver os momentos</a>
+          </div>
         </div>
+        <div class="aovivo" id="aovivo" role="status"></div>
       </div>
-      <div class="aovivo" id="aovivo" role="status"></div>
     </section>
+
+    <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho" id="letreiro"></div></div>
 
     <section class="placar" aria-label="Ranking e números" id="placar"></section>
 
     <section class="bloco" id="temporada" aria-labelledby="temporada-titulo">
-      <div class="bloco-cabeca">
+      <div class="bloco-cabeca revelar">
         <h2 id="temporada-titulo">Temporada 2026</h2>
         <p class="legenda"><span class="ponto ouro"></span>Título <span class="ponto prata"></span>Vice <span class="ponto vivo"></span>Em andamento</p>
       </div>
       <ol class="linha" id="linha"></ol>
     </section>
 
-    <section class="bloco" id="momentos" aria-labelledby="momentos-titulo">
-      <div class="bloco-cabeca">
+    <section class="bloco momentos-bloco" id="momentos" aria-labelledby="momentos-titulo">
+      <div class="bloco-cabeca revelar">
         <h2 id="momentos-titulo">Quatro anos de Pantera</h2>
-        <p class="sub">Da chegada do FalleN ao topo do mundo, de 2023 a 2026.</p>
+        <p class="sub">Da chegada do FalleN ao topo do mundo. Toque num selo para ver a história.</p>
       </div>
-      <div class="filtro-anos" id="filtro-anos" role="group" aria-label="Filtrar por ano"></div>
-      <ol class="momentos" id="lista-momentos"></ol>
+      <div class="filtro-anos revelar" id="filtro-anos" role="group" aria-label="Filtrar por ano"></div>
+      <ol class="selos" id="lista-momentos"></ol>
     </section>
 
     <section class="bloco" id="elenco" aria-labelledby="elenco-titulo">
-      <div class="bloco-cabeca">
+      <div class="bloco-cabeca revelar">
         <h2 id="elenco-titulo">Elenco</h2>
-        <p class="sub">Os cinco titulares do CS2 e a comissão técnica.</p>
+        <p class="sub">Três países, uma Pantera. Toque na carta para virar.</p>
       </div>
-      <div class="jogadores" id="jogadores"></div>
-      <p class="staff" id="staff"></p>
+      <div class="cartas" id="jogadores"></div>
+      <p class="staff revelar" id="staff"></p>
     </section>
 
     <section class="bloco chat-bloco" id="chat" aria-labelledby="chat-titulo">
-      <div class="chat-intro">
+      <div class="chat-intro revelar">
         <h2 id="chat-titulo">Chat da Pantera</h2>
-        <p>Pergunte sobre jogos, títulos, ranking ou qualquer jogador. As respostas saem da mesma base de dados desta página, sem inventar nada.</p>
+        <p>Pergunte sobre jogos, títulos, ranking, a história recente ou qualquer jogador. As respostas saem da mesma base de dados desta página, sem inventar nada.</p>
       </div>
-      <div class="chat" aria-live="polite">
+      <div class="chat revelar" aria-live="polite">
         <div class="mensagens" id="mensagens"></div>
         <div class="sugestoes" id="sugestoes"></div>
         <form class="enviar" id="form-chat">
@@ -91,6 +100,19 @@
       </div>
     </section>
   </main>
+
+  <dialog class="janela" id="janela" aria-labelledby="janela-titulo">
+    <div class="janela-arte" id="janela-arte"></div>
+    <div class="janela-texto">
+      <p class="quando" id="janela-quando"></p>
+      <h3 id="janela-titulo"></h3>
+      <p id="janela-corpo"></p>
+      <div class="janela-acoes">
+        <a class="botao botao-cheio" id="janela-link" target="_blank" rel="noopener">Ler a notícia</a>
+        <button class="botao" type="button" id="janela-fechar">Fechar</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="rodape">
     <p id="atualizado"></p>
@@ -103,5 +125,6 @@
 
   <script src="data/furia.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/motion.js"></script>
 </body>
 </html>
