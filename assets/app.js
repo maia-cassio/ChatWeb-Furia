@@ -17,37 +17,52 @@
     $("#aovivo").innerHTML = `<span class="tag">Agora</span><strong>${esc(major.torneio)}</strong><span class="info">${esc(major.detalhe)}</span>`;
   }
 
-  /* ───── placar ───── */
+  /* ───── letreiro: os resultados correndo, como o ticker de uma transmissão ───── */
+  const itensLetreiro = D.temporada.filter((t) => t.tipo !== "outro").map((t) =>
+    `<span class="${t.tipo}"><b>${esc(t.resultado)}</b> ${esc(t.torneio)}</span>`).join('<i>///</i>');
+  $("#letreiro").innerHTML = `<div>${itensLetreiro}<i>///</i></div><div>${itensLetreiro}<i>///</i></div>`;
+
+  /* ───── placar (os números contam ao entrar na tela) ───── */
   $("#placar").innerHTML = `
-    <div><div class="num">#${hltv.posicao}</div><div class="rot">Ranking mundial da HLTV</div><div class="obs">Desde ${dataBR(hltv.data)}</div></div>
-    <div><div class="num ouro">${titulos.length}<small>títulos</small></div><div class="rot">Em 28 dias</div><div class="obs">Thunderpick, Bucharest e BLAST Rivals</div></div>
-    <div><div class="num">#${vrs.posicao}</div><div class="rot">Ranking da Valve (VRS)</div><div class="obs">${vrs.pontos} pontos em ${dataBR(vrs.data)}</div></div>`;
+    <div class="revelar"><div class="num">#<span data-contar="${hltv.posicao}">${hltv.posicao}</span></div><div class="rot">Ranking mundial da HLTV</div><div class="obs">Desde ${dataBR(hltv.data)}</div></div>
+    <div class="revelar"><div class="num ouro"><span data-contar="${titulos.length}">${titulos.length}</span><small>títulos</small></div><div class="rot">Em 28 dias</div><div class="obs">Thunderpick, Bucharest e BLAST Rivals</div></div>
+    <div class="revelar"><div class="num"><span data-contar="${vrs.pontos}">${vrs.pontos}</span><small>pts</small></div><div class="rot">#${vrs.posicao} no ranking da Valve (VRS)</div><div class="obs">Atualizado em ${dataBR(vrs.data)}</div></div>`;
 
   /* ───── temporada ───── */
   $("#linha").innerHTML = D.temporada.map((t) => `
-    <li class="${t.tipo}">
+    <li class="${t.tipo} revelar">
       <time datetime="${t.data}">${t.tipo === "ao_vivo" ? "dez 2026" : dataCurta(t.data)}</time>
       <div><h3>${esc(t.torneio)}</h3><p>${esc(t.detalhe)}</p></div>
       <span class="resultado">${esc(t.resultado)}</span>
     </li>`).join("");
 
-  /* ───── momentos (2023–2026) ─────
-     Cada momento aceita "foto": caminho de uma imagem oficial da FURIA. Sem foto, o cartão é tipográfico. */
+  /* ───── momentos 2023–2026: selos colecionáveis ─────
+     Cada momento aceita "foto" (imagem oficial da FURIA). Sem foto, o selo traz a arte tipográfica. */
   const momentos = D.momentos || [];
   const anos = [...new Set(momentos.map((m) => m.ano))];
+  const arteSelo = (m) => m.foto
+    ? `<img src="${esc(m.foto)}" alt="" loading="lazy">`
+    : `<span class="selo-placar">${esc(m.placar || m.ano)}</span>${m.placar ? `<span class="selo-ano">${m.ano}</span>` : ""}`;
+  const carimbo = (m) => `
+    <svg class="carimbo" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="c${m.i}" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="34"/>
+      <text><textPath href="#c${m.i}">${esc(m.local.toUpperCase().slice(0, 30))} ✦ FURIA ✦</textPath></text>
+      <text x="60" y="66" text-anchor="middle" class="carimbo-data">${esc(m.quando)}</text>
+    </svg>`;
+  momentos.forEach((m, i) => { m.i = i; });
   function pintarMomentos(ano) {
     $("#lista-momentos").innerHTML = momentos.filter((m) => !ano || m.ano === ano).map((m) => `
-      <li class="momento${m.foto ? " com-foto" : ""}">
-        <figure class="momento-imagem">
-          ${m.foto ? `<img src="${esc(m.foto)}" alt="${esc(m.titulo)}" loading="lazy">` : `<span class="momento-marca" aria-hidden="true">${esc(m.placar || m.ano)}</span>`}
-        </figure>
-        <div class="momento-texto">
-          <p class="quando">${esc(m.quando)}</p>
-          <h3>${esc(m.titulo)}</h3>
-          <p>${esc(m.texto)}</p>
-          <a href="${esc(m.fonte)}" target="_blank" rel="noopener">Ler a notícia</a>
-        </div>
+      <li class="selo ${m.tipo}${m.foto ? " com-foto" : ""}" style="--giro:${((m.i * 37) % 9) - 4}deg">
+        <button type="button" class="selo-botao" data-i="${m.i}" aria-label="${esc(m.quando)}: ${esc(m.titulo)}. Ver a história">
+          <span class="selo-papel">
+            <span class="selo-arte">${arteSelo(m)}</span>
+            <span class="selo-legenda"><span class="quando">${esc(m.quando)}</span><span class="selo-titulo">${esc(m.titulo)}</span></span>
+          </span>
+          ${carimbo(m)}
+        </button>
       </li>`).join("");
+    document.dispatchEvent(new CustomEvent("furia:novos"));
   }
   if (momentos.length) {
     const filtro = $("#filtro-anos");
@@ -59,17 +74,57 @@
       pintarMomentos(Number(b.dataset.ano) || 0);
     });
     pintarMomentos(0);
+
+    const janela = $("#janela");
+    $("#lista-momentos").addEventListener("click", (e) => {
+      const b = e.target.closest(".selo-botao"); if (!b) return;
+      const m = momentos[Number(b.dataset.i)];
+      janela.className = `janela ${m.tipo}`;
+      $("#janela-arte").innerHTML = arteSelo(m);
+      $("#janela-quando").textContent = `${m.quando}, ${m.local}`;
+      $("#janela-titulo").textContent = m.titulo;
+      $("#janela-corpo").textContent = m.texto;
+      $("#janela-link").href = m.fonte;
+      janela.showModal ? janela.showModal() : janela.setAttribute("open", "");
+    });
+    const fechar = () => (janela.close ? janela.close() : janela.removeAttribute("open"));
+    $("#janela-fechar").addEventListener("click", fechar);
+    janela.addEventListener("click", (e) => { if (e.target === janela) fechar(); });
   }
 
-  /* ───── elenco ───── */
-  $("#jogadores").innerHTML = D.elenco.map((j) => `
-    <article class="jogador${j.funcao.startsWith("Capitão") ? " capitao" : ""}${j.foto ? " com-foto" : ""}" aria-label="${esc(j.nick)}">
-      ${j.foto ? `<img class="foto" src="${esc(j.foto)}" alt="${esc(j.nick)}" loading="lazy">` : ""}
-      <h3 class="nick">${esc(j.nick)}</h3>
-      <p class="nome">${esc(j.nome)}</p>
-      <dl><dt>Função</dt><dd>${esc(j.funcao)}</dd><dt>País</dt><dd>${esc(j.pais)}</dd></dl>
-      <p class="destaque">${esc(j.destaque)}</p>
+  /* ───── elenco: cartas que viram ───── */
+  const BANDEIRA = { BR: "bandeira-br", LV: "bandeira-lv", KZ: "bandeira-kz" };
+  const tecnico = D.staff[0];
+  const cartas = D.elenco.map((j) => ({ ...j, tipo: j.funcao.startsWith("Capitão") ? "capitao" : "" }))
+    .concat([{ ...tecnico, funcao: tecnico.funcao, tipo: "tecnico",
+      destaque: "Comanda a comissão técnica da FURIA nos títulos de 2025 e 2026.",
+      historia: `Assistentes: ${D.staff.slice(1).map((s) => s.nick).join(" e ")}.` }]);
+  $("#jogadores").innerHTML = cartas.map((j) => `
+    <article class="carta ${j.tipo} revelar" aria-label="${esc(j.nick)}">
+      <button type="button" class="carta-giro" aria-pressed="false" aria-label="${esc(j.nick)}, ${esc(j.funcao)}. Virar carta">
+        <span class="carta-frente">
+          <span class="carta-bandeira ${BANDEIRA[j.bandeira] || ""}" title="${esc(j.pais)}"></span>
+          <span class="carta-arte">${j.foto
+            ? `<img src="${esc(j.foto)}" alt="" loading="lazy">`
+            : `<span class="carta-nick-fundo" aria-hidden="true">${esc(j.nick)}</span>`}</span>
+          <span class="carta-base">
+            <span class="carta-funcao">${esc(j.funcao)}</span>
+            <span class="nick">${esc(j.nick)}</span>
+            <span class="nome">${esc(j.nome)}, ${esc(j.pais)}</span>
+          </span>
+        </span>
+        <span class="carta-verso">
+          <span class="nick">${esc(j.nick)}</span>
+          <span class="destaque">${esc(j.destaque)}</span>
+          <span class="historia">${esc(j.historia || "")}</span>
+          <span class="virar">Toque para voltar</span>
+        </span>
+      </button>
     </article>`).join("");
+  $("#jogadores").addEventListener("click", (e) => {
+    const b = e.target.closest(".carta-giro"); if (!b) return;
+    b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  });
   $("#staff").innerHTML = "Comissão técnica: " + D.staff.map((s) => `<b>${esc(s.nick)}</b> (${esc(s.funcao.toLowerCase())})`).join(", ") + ".";
 
   /* ───── rodapé ───── */
@@ -134,7 +189,8 @@
 
   async function perguntar(texto) {
     balao(texto, "voce");
-    const espera = balao("digitando…", "bot digitando");
+    const espera = balao("", "bot digitando");
+    espera.innerHTML = '<span></span><span></span><span></span><b class="sr">Digitando</b>';
     let resposta = null;
     if (window.FANPULSE_API) {
       try {
@@ -144,13 +200,13 @@
         if (r.ok) resposta = (await r.json()).reply;
       } catch { /* sem backend: usa o modo local */ }
     }
-    await new Promise((ok) => setTimeout(ok, 350));
+    await new Promise((ok) => setTimeout(ok, 650));
     espera.className = "msg bot";
     espera.textContent = resposta || responder(texto);
     caixa.scrollTop = caixa.scrollHeight;
   }
 
-  const SUGESTOES = ["Quem joga na FURIA?", "Quais títulos em 2026?", "Como está no Major?", "O FalleN vai se aposentar?", "Quem foi MVP?"];
+  const SUGESTOES = ["Quem joga na FURIA?", "Quais títulos em 2026?", "Como está no Major?", "O FalleN vai se aposentar?", "O que aconteceu em 2025?"];
   $("#sugestoes").innerHTML = SUGESTOES.map((s) => `<button type="button">${esc(s)}</button>`).join("");
   $("#sugestoes").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") perguntar(e.target.textContent); });
   $("#form-chat").addEventListener("submit", (e) => {
