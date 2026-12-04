@@ -170,7 +170,7 @@
       "nick": "sidde",
       "nome": "Sidnei Macedo",
       "funcao": "Técnico",
-      "foto": "",
+      "foto": "assets/fotos/1796406216113_sidde.webp",
       "pais": "Brasil",
       "bandeira": "BR",
       "evolucao": [
@@ -189,7 +189,8 @@
           "titulos": 3,
           "marco": "Leva a FURIA ao #1 da HLTV"
         }
-      ]
+      ],
+      "recortar": true
     },
     {
       "nick": "Hepa",
