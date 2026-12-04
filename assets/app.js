@@ -6,6 +6,33 @@
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const dataCurta = (iso) => { const [a, m, d] = iso.split("-"); return `${Number(d)} ${MESES[m - 1]} ${a}`; };
   const dataBR = (iso) => iso.split("-").reverse().join("/");
+  const url = (caminho) => encodeURI(caminho || "");
+
+  /* Recorta o fundo branco dos retratos oficiais (preenchimento a partir das bordas), para a foto
+     ficar sobre o fundo escuro da carta. Roda uma vez por imagem, no navegador. */
+  function recortar(img) {
+    const fazer = () => {
+      try {
+        const esc = Math.min(1, 720 / img.naturalHeight), w = Math.round(img.naturalWidth * esc), h = Math.round(img.naturalHeight * esc);
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const g = c.getContext("2d"); g.drawImage(img, 0, 0, w, h);
+        const dados = g.getImageData(0, 0, w, h), px = dados.data, visto = new Uint8Array(w * h), fila = [];
+        const claro = (i) => px[i * 4 + 3] > 0 && px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2] > 680;
+        for (let x = 0; x < w; x++) { fila.push(x, (h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { fila.push(y * w, y * w + w - 1); }
+        while (fila.length) {
+          const i = fila.pop(); if (visto[i]) continue; visto[i] = 1;
+          if (!claro(i)) continue;
+          px[i * 4 + 3] = 0;
+          const x = i % w, y = (i / w) | 0;
+          if (x > 0) fila.push(i - 1); if (x < w - 1) fila.push(i + 1); if (y > 0) fila.push(i - w); if (y < h - 1) fila.push(i + w);
+        }
+        g.putImageData(dados, 0, 0);
+        img.src = c.toDataURL("image/webp", 0.9); img.dataset.recortada = "1";
+      } catch { /* se o navegador bloquear o canvas, fica a foto original */ }
+    };
+    img.complete && img.naturalWidth ? fazer() : img.addEventListener("load", fazer, { once: true });
+  }
 
   const titulos = D.temporada.filter((t) => t.tipo === "titulo");
   const major = D.temporada.find((t) => t.tipo === "ao_vivo");
@@ -41,7 +68,7 @@
   const momentos = D.momentos || [];
   const anos = [...new Set(momentos.map((m) => m.ano))];
   const arteSelo = (m) => m.foto
-    ? `<img src="${esc(m.foto)}" alt="" loading="lazy">`
+    ? `<img src="${esc(url(m.foto))}" alt="" loading="lazy">`
     : `<span class="selo-placar">${esc(m.placar || m.ano)}</span>${m.placar ? `<span class="selo-ano">${m.ano}</span>` : ""}`;
   const carimbo = (m) => `
     <svg class="carimbo" viewBox="0 0 120 120" aria-hidden="true">
@@ -92,21 +119,33 @@
     janela.addEventListener("click", (e) => { if (e.target === janela) fechar(); });
   }
 
-  /* ───── elenco: cartas que viram ───── */
+  /* ───── elenco: cartas que viram ao passar o mouse e mostram a evolução 2024–2026 ───── */
   const BANDEIRA = { BR: "bandeira-br", LV: "bandeira-lv", KZ: "bandeira-kz" };
   const tecnico = D.staff[0];
   const cartas = D.elenco.map((j) => ({ ...j, tipo: j.funcao.startsWith("Capitão") ? "capitao" : "" }))
-    .concat([{ ...tecnico, funcao: tecnico.funcao, tipo: "tecnico",
-      destaque: "Comanda a comissão técnica da FURIA nos títulos de 2025 e 2026.",
-      historia: `Assistentes: ${D.staff.slice(1).map((s) => s.nick).join(" e ")}.` }]);
+    .concat([{ ...tecnico, tipo: "tecnico", destaque: "Técnico desde julho de 2024." }]);
+  const grafico = (evo) => {
+    if (!evo || !evo.length) return "";
+    const max = Math.max(4, ...evo.map((e) => e.titulos || 0));
+    const L = 260, A = 120, larg = 52, passo = L / evo.length;
+    const barras = evo.map((e, i) => {
+      const x = i * passo + (passo - larg) / 2, h = e.titulos ? (e.titulos / max) * (A - 26) : 0, y = A - 18 - h;
+      const rot = e.titulos === null ? "–" : e.titulos;
+      return `<g class="barra" style="--i:${i}">
+        <rect x="${x}" y="${A - 18 - (A - 26)}" width="${larg}" height="${A - 26}" class="trilho"/>
+        <rect x="${x}" y="${y}" width="${larg}" height="${h}" class="valor" style="--h:${h}px"/>
+        <text x="${x + larg / 2}" y="${Math.min(y, A - 18) - 6}" class="num-barra">${rot}</text>
+        <text x="${x + larg / 2}" y="${A - 2}" class="ano-barra">${e.ano}</text></g>`;
+    }).join("");
+    return `<svg class="grafico" viewBox="0 0 ${L} ${A}" role="img" aria-label="Títulos com a FURIA por ano: ${evo.map((e) => `${e.ano}, ${e.titulos ?? "não estava no time"}`).join("; ")}">${barras}</svg>`;
+  };
   $("#jogadores").innerHTML = cartas.map((j) => `
-    <article class="carta ${j.tipo} revelar" aria-label="${esc(j.nick)}">
-      <button type="button" class="carta-giro" aria-pressed="false" aria-label="${esc(j.nick)}, ${esc(j.funcao)}. Virar carta">
+    <article class="carta ${j.tipo}${j.foto ? " com-foto" : ""} revelar" aria-label="${esc(j.nick)}">
+      <button type="button" class="carta-giro" aria-pressed="false" aria-label="${esc(j.nick)}, ${esc(j.funcao)}. Ver evolução">
         <span class="carta-frente">
           <span class="carta-bandeira ${BANDEIRA[j.bandeira] || ""}" title="${esc(j.pais)}"></span>
-          <span class="carta-arte">${j.foto
-            ? `<img src="${esc(j.foto)}" alt="" loading="lazy">`
-            : `<span class="carta-nick-fundo" aria-hidden="true">${esc(j.nick)}</span>`}</span>
+          <span class="carta-nick-fundo" aria-hidden="true">${esc(j.nick)}</span>
+          <span class="carta-arte">${j.foto ? `<img src="${esc(url(j.foto))}" alt=""${j.recortar ? ' data-recortar="1"' : ""}>` : ""}</span>
           <span class="carta-base">
             <span class="carta-funcao">${esc(j.funcao)}</span>
             <span class="nick">${esc(j.nick)}</span>
@@ -114,17 +153,46 @@
           </span>
         </span>
         <span class="carta-verso">
-          <span class="nick">${esc(j.nick)}</span>
+          <span class="verso-topo"><span class="nick">${esc(j.nick)}</span><span class="carta-funcao">${esc(j.funcao)}</span></span>
+          <span class="verso-rotulo">Títulos com a FURIA por ano</span>
+          ${grafico(j.evolucao)}
+          <span class="marcos">${(j.evolucao || []).map((e) => `<span><b>${e.ano}</b> ${esc(e.marco)}</span>`).join("")}</span>
           <span class="destaque">${esc(j.destaque)}</span>
-          <span class="historia">${esc(j.historia || "")}</span>
-          <span class="virar">Toque para voltar</span>
         </span>
       </button>
     </article>`).join("");
+  document.querySelectorAll('#jogadores img[data-recortar]').forEach(recortar);
   $("#jogadores").addEventListener("click", (e) => {
     const b = e.target.closest(".carta-giro"); if (!b) return;
     b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
   });
+
+  /* ───── galeria com lupa ───── */
+  const fotos = D.galeria || [];
+  if (fotos.length) {
+    $("#lista-galeria").innerHTML = fotos.map((f, i) => `
+      <figure class="foto ${f.formato} revelar">
+        <button type="button" data-i="${i}" aria-label="Ampliar: ${esc(f.legenda)}">
+          <img src="${esc(url(f.foto))}" alt="${esc(f.legenda)}" loading="lazy">
+        </button>
+        <figcaption>${esc(f.legenda)}</figcaption>
+      </figure>`).join("");
+    const lupa = $("#lupa"); let atual = 0;
+    const mostrar = (i) => {
+      atual = (i + fotos.length) % fotos.length;
+      $("#lupa-img").src = url(fotos[atual].foto); $("#lupa-img").alt = fotos[atual].legenda;
+      $("#lupa-legenda").textContent = `${fotos[atual].legenda} (${atual + 1} de ${fotos.length})`;
+    };
+    $("#lista-galeria").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-i]"); if (!b) return;
+      mostrar(Number(b.dataset.i)); lupa.showModal ? lupa.showModal() : lupa.setAttribute("open", "");
+    });
+    $("#lupa-ant").addEventListener("click", () => mostrar(atual - 1));
+    $("#lupa-prox").addEventListener("click", () => mostrar(atual + 1));
+    $("#lupa-fechar").addEventListener("click", () => lupa.close());
+    lupa.addEventListener("click", (e) => { if (e.target === lupa) lupa.close(); });
+    lupa.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") mostrar(atual - 1); if (e.key === "ArrowRight") mostrar(atual + 1); });
+  }
   $("#staff").innerHTML = "Comissão técnica: " + D.staff.map((s) => `<b>${esc(s.nick)}</b> (${esc(s.funcao.toLowerCase())})`).join(", ") + ".";
 
   /* ───── rodapé ───── */
@@ -141,7 +209,7 @@
     const t = norm(pergunta);
     const jog = D.elenco.find((j) => t.split(/[^a-z0-9]+/).includes(norm(j.nick)) || t.includes(norm(j.nome.split(" ")[0])));
     if (jog && tem(t, "aposent", "2027") && norm(jog.nick) === "fallen") return fallen();
-    if (jog) return `${jog.nick} (${jog.nome}) joga como ${jog.funcao} na FURIA. País: ${jog.pais}.\n${jog.destaque}\n${jog.historia}`;
+    if (jog) return `${jog.nick} (${jog.nome}) joga como ${jog.funcao} na FURIA. País: ${jog.pais}.\n${jog.destaque}\n${jog.historia}` + (jog.evolucao ? "\n\nEvolução:\n" + jog.evolucao.map((e) => `• ${e.ano}: ${e.marco}`).join("\n") : "");
     if (tem(t, "aposent", "2027")) return fallen();
     if (tem(t, "mvp")) {
       const mvps = D.temporada.filter((x) => /MVP/.test(x.detalhe)).map((x) => `• ${x.torneio}: ${x.detalhe.match(/MVP: ([^.]+)/)[1]}`);
