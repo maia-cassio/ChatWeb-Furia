@@ -79,17 +79,22 @@
     {
       "nick": "sidde",
       "nome": "Sidnei Macedo",
-      "funcao": "Técnico"
+      "funcao": "Técnico",
+      "foto": "",
+      "pais": "Brasil",
+      "bandeira": "BR"
     },
     {
       "nick": "Hepa",
       "nome": "Juan Borges",
-      "funcao": "Assistente técnico"
+      "funcao": "Assistente técnico",
+      "foto": ""
     },
     {
       "nick": "KrizzeN",
       "nome": "Aidyn Türlybekov",
-      "funcao": "Assistente técnico"
+      "funcao": "Assistente técnico",
+      "foto": ""
     }
   ],
   "temporada": [
@@ -177,7 +182,9 @@
       "texto": "A FURIA contrata FalleN e chelo, que vinham da Imperial. Pela primeira vez, o jogador mais vitorioso do CS brasileiro e o melhor time do país jogam juntos.",
       "placar": "",
       "foto": "",
-      "fonte": "https://www.strafe.com/news/read/fallen-and-chelo-join-furia-to-form-a-brazilian-supersquad/"
+      "fonte": "https://www.strafe.com/news/read/fallen-and-chelo-join-furia-to-form-a-brazilian-supersquad/",
+      "local": "Brasil",
+      "tipo": "marco"
     },
     {
       "quando": "out 2024",
@@ -186,7 +193,9 @@
       "texto": "Num ano difícil, o melhor resultado veio diante da torcida brasileira: semifinal da IEM Rio 2024, entre os quatro melhores.",
       "placar": "Top 4",
       "foto": "",
-      "fonte": "https://pley.gg/news/fallen-uncertain-about-furia-future-cant-stay-100-focused-competing-anymore"
+      "fonte": "https://pley.gg/news/fallen-uncertain-about-furia-future-cant-stay-100-focused-competing-anymore",
+      "local": "Rio de Janeiro",
+      "tipo": "top"
     },
     {
       "quando": "abr 2025",
@@ -195,7 +204,9 @@
       "texto": "Chegam YEKINDAR e o AWPer molodoy, e o time passa a se comunicar em inglês. É a base de todos os títulos que viriam depois.",
       "placar": "",
       "foto": "",
-      "fonte": "https://bo3.gg/es/articles/furia-is-the-truth"
+      "fonte": "https://bo3.gg/es/articles/furia-is-the-truth",
+      "local": "Brasil, Letônia e Cazaquistão",
+      "tipo": "marco"
     },
     {
       "quando": "21 set 2025",
@@ -204,7 +215,9 @@
       "texto": "Em Belgrado, uma final de quase seis horas contra a The MongolZ deu à FURIA o primeiro título de elite da era CS2.",
       "placar": "3-2",
       "foto": "",
-      "fonte": "https://www.shanethegamer.com/news/furia-win-fissure-playground-2/"
+      "fonte": "https://www.shanethegamer.com/news/furia-win-fissure-playground-2/",
+      "local": "Belgrado",
+      "tipo": "titulo"
     },
     {
       "quando": "out 2025",
@@ -213,7 +226,9 @@
       "texto": "Na final do Thunderpick World Championship, em Malta, a FURIA perdia por 2-0 e virou para 3-2.",
       "placar": "3-2",
       "foto": "",
-      "fonte": "https://pley.gg/?p=11331"
+      "fonte": "https://pley.gg/?p=11331",
+      "local": "Malta",
+      "tipo": "titulo"
     },
     {
       "quando": "9 nov 2025",
@@ -222,7 +237,9 @@
       "texto": "Campeã sobre o melhor time de 2025, sem perder mapa na final.",
       "placar": "3-0",
       "foto": "",
-      "fonte": "https://www.esports.net/news/counter-strike/furia-dominate-vitality-to-win-iem-chengdu/"
+      "fonte": "https://www.esports.net/news/counter-strike/furia-dominate-vitality-to-win-iem-chengdu/",
+      "local": "Chengdu",
+      "tipo": "titulo"
     },
     {
       "quando": "16 nov 2025",
@@ -231,7 +248,9 @@
       "texto": "A vitória sobre a Falcons no BLAST Rivals fechou 2025 com quatro títulos, três deles seguidos.",
       "placar": "3-1",
       "foto": "",
-      "fonte": "https://www.itatiaia.com.br/esportes/esports/cs2-furia-vence-falcons-e-conquista-titulo-da-blast-rivals-hong-kong"
+      "fonte": "https://www.itatiaia.com.br/esportes/esports/cs2-furia-vence-falcons-e-conquista-titulo-da-blast-rivals-hong-kong",
+      "local": "Hong Kong",
+      "tipo": "titulo"
     },
     {
       "quando": "21 jun 2026",
@@ -240,7 +259,9 @@
       "texto": "A FURIA chega à decisão do IEM Cologne Major e termina vice, perdendo para a Falcons.",
       "placar": "Vice",
       "foto": "",
-      "fonte": "https://eslfaceitgroup.com/?p=23172"
+      "fonte": "https://eslfaceitgroup.com/?p=23172",
+      "local": "Colônia",
+      "tipo": "vice"
     },
     {
       "quando": "out–nov 2026",
@@ -249,7 +270,9 @@
       "texto": "Bicampeã do Thunderpick, campeã da PGL Masters Bucharest e primeira equipe a defender o título do BLAST Rivals.",
       "placar": "3 taças",
       "foto": "",
-      "fonte": "https://mais.opovo.com.br/colunistas/wanderson-trindade/2026/11/15/furia-conquista-a-blast-rivals-e-chega-embala-para-o-major.html"
+      "fonte": "https://mais.opovo.com.br/colunistas/wanderson-trindade/2026/11/15/furia-conquista-a-blast-rivals-e-chega-embala-para-o-major.html",
+      "local": "Malta, Bucareste e Hong Kong",
+      "tipo": "titulo"
     },
     {
       "quando": "30 nov 2026",
@@ -258,7 +281,9 @@
       "texto": "A FURIA assume o topo do ranking da HLTV, e FalleN adia a aposentadoria para jogar em 2027.",
       "placar": "#1",
       "foto": "",
-      "fonte": "https://tvsimbrasil.com.br/brasil/esportes/noticia/2026/12/01/furia-chega-topo-cs2-fallen-adia-aposentadoria"
+      "fonte": "https://tvsimbrasil.com.br/brasil/esportes/noticia/2026/12/01/furia-chega-topo-cs2-fallen-adia-aposentadoria",
+      "local": "Ranking HLTV",
+      "tipo": "marco"
     }
   ]
 }
