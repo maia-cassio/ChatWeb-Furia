@@ -1,51 +1,40 @@
-💥 FURIA CS:GO Interactive Fan Hub
+# FURIA Fan Hub
 
-🌐 **Acesse o site:** https://maia-cassio.github.io/ChatWeb-Furia/
+O hub do torcedor da FURIA no CS2: elenco atual, a temporada 2026, os momentos marcantes de 2023 a 2026 e um chat que responde sobre o time.
 
-Este projeto é um hub interativo feito para fãs da FURIA CS:GO. Com uma interface moderna e responsiva, o site oferece uma experiência completa para quem acompanha o time, reunindo informações, entretenimento e interatividade em um só lugar.
+**Site:** https://maia-cassio.github.io/ChatWeb-Furia/
 
-🔧 Tecnologias Utilizadas
-HTML5, CSS3, JavaScript
+> Projeto de **Cassio Maia Novaes**, criado a partir do desafio técnico da FURIA e reformulado em dezembro de 2026, com autorização da FURIA, para acompanhar o momento atual do time.
 
-Estrutura responsiva para desktop e mobile
+## O que tem no site
 
-Integração com vídeo e música de fundo
+- **Agora:** a faixa no topo mostra o torneio em andamento (PGL Major Singapore 2026).
+- **Placar:** #1 no ranking da HLTV, 3 títulos em 28 dias e #3 no ranking da Valve (VRS).
+- **Temporada 2026:** cada torneio em ordem, com cor por resultado (ouro para título, prata para vice, vermelho para em andamento).
+- **Quatro anos de Pantera:** galeria de momentos de 2023 a 2026, com filtro por ano e link para a notícia de cada um.
+- **Elenco:** FalleN, KSCERATO, yuurih, YEKINDAR e molodoy, além da comissão técnica.
+- **Chat da Pantera:** responde sobre jogadores, títulos, MVPs, ranking, o Major e a história recente. Funciona sem servidor, com os mesmos dados da página. Se `window.FANPULSE_API` apontar para o backend FastAPI ([fanpulse-ai](https://github.com/maia-cassio/fanpulse-ai)), o chat passa a usar o agente com LLM e volta para o modo local se o backend falhar.
 
-Navegação por abas dinâmicas
+## Como atualizar os dados
 
-Sistema de chatbot interativo com múltiplas funcionalidades
+Todo o conteúdo vem de um único arquivo: `data/furia.json`. Depois de editar, gere o `data/furia.js` usado pela página:
 
-🎯 Funcionalidades
-🎮 Seção Jogadores: conheça o elenco atual da FURIA com perfis interativos.
+```bash
+python3 -c "import json;d=json.load(open('data/furia.json'));open('data/furia.js','w').write('window.FURIA = '+json.dumps(d,ensure_ascii=False)+';\n')"
+```
 
-🗓️ Agenda 2025: fique por dentro dos próximos confrontos da equipe.
+### Fotos oficiais
 
-🏆 Títulos: veja os principais campeonatos conquistados ao longo dos anos.
+Jogadores (`elenco[].foto`) e momentos (`momentos[].foto`) aceitam o caminho de uma imagem, por exemplo `assets/fotos/fallen.webp`. Sem foto, o cartão usa o visual tipográfico. Use apenas imagens oficiais cedidas pela FURIA.
 
-📰 Notícias Recentes: acompanhe as novidades e destaques do time.
+## Tecnologia
 
-🤖 Chatbot exclusivo: acesse todas as informações com navegação guiada e interface amigável.
+HTML, CSS e JavaScript puros, sem etapa de build, publicados no GitHub Pages. As fontes são Big Shoulders Display e Familjen Grotesk, servidas pelo jsDelivr. O layout é responsivo, tem foco visível no teclado e respeita `prefers-reduced-motion`.
 
-🎵 Vídeo + Música de fundo: uma ambientação imersiva para fãs do CS.
+## Fontes dos dados
 
-💡 Objetivo
-Criar uma plataforma rica, moderna e funcional que aproxime os fãs da FURIA CS:GO de tudo que acontece com o time, combinando design atrativo, interatividade e dados atualizados.
+Os links estão no rodapé do site e em `data/furia.json` (`fontes` e `momentos[].fonte`): HLTV, Field Level Media, Dot Esports, Strafe, ESL FACEIT Group, Liquipedia e Wikipedia, entre outros. Dados atualizados em 04/12/2026.
 
-🚀 Como Rodar o Projeto
-Clone o repositório:
+---
 
-bash
-Copiar
-Editar
-git clone https://github.com/maia-cassio/ChatWeb-Furia
-Abra o arquivo index.html no navegador.
-
-Aproveite a experiência interativa!
-
-📌 Observações
-Totalmente baseado em tecnologias front-end puras (sem frameworks).
-
-Pode ser facilmente expandido com back-end (ex: FastAPI) ou banco de dados.
-
-Ideal para uso como portfólio, desafio técnico ou projeto educacional.
-
+FURIA e a marca FURIA pertencem à FURIA Esports.
